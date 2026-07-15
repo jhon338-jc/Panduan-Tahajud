@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Panduan Tahajud & Witir</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ========== LOADING SCREEN ========== */
+    #loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0a0e14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Icon Masjid */
+    .masjid-icon {
+      font-size: 5rem;
+      animation: bounceMasjid 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px #d4a64a88);
+    }
+    @keyframes bounceMasjid {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-18px) scale(1.05); }
+      50% { transform: translateY(0) scale(0.97); }
+      70% { transform: translateY(-8px) scale(1.02); }
+    }
+
+    /* Spinner Ring */
+    .spinner-ring {
+      width: 50px;
+      height: 50px;
+      border: 4px solid #263040;
+      border-top: 4px solid #d4a64a;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-top: 20px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      color: #d4a64a;
+      font-size: 1rem;
+      margin-top: 16px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      animation: fadeText 1.5s ease-in-out infinite;
+    }
+    @keyframes fadeText {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    body {
+      background: #0a0e14;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #ddd;
+      padding: 14px 10px 30px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 550px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      background: #12171f;
+      border-radius: 14px;
+      padding: 14px 12px;
+      border: 1px solid #263040;
+    }
+    .header-card {
+      text-align: center;
+      background: #181e28;
+      border-bottom: 2px solid #d4a64a;
+    }
+    h1 {
+      font-size: 1.7rem;
+      color: #e9d7a5;
+    }
+    .sub {
+      font-size: 0.85rem;
+      color: #a09070;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: #d4a64a;
+      border-left: 4px solid #d4a64a;
+      padding-left: 10px;
+      margin-bottom: 10px;
+    }
+    h3 {
+      font-size: 1rem;
+      color: #c7a55b;
+      margin: 12px 0 6px;
+    }
+    .arab {
+      font-family: 'Traditional Arabic', 'Amiri', serif;
+      font-size: 1.4rem;
+      line-height: 1.9;
+      text-align: right;
+      direction: rtl;
+      color: #f3e3c0;
+      margin: 6px 0;
+    }
+    .latin {
+      font-size: 0.85rem;
+      color: #bcc5d5;
+      font-style: italic;
+      margin: 3px 0;
+    }
+    .arti {
+      font-size: 0.8rem;
+      color: #8f99ab;
+      border-left: 3px solid #444c5c;
+      padding-left: 8px;
+      margin-top: 4px;
+    }
+    .note-box {
+      background: #1a1f2b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      border: 1px solid #3a4555;
+      font-size: 0.82rem;
+      color: #c0b07c;
+      line-height: 1.5;
+    }
+    .note-box strong {
+      color: #d4a64a;
+    }
+
+    /* COUNTER STYLE */
+    .counter-box {
+      background: #1a202b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      border: 1px solid #3a4555;
+    }
+    .counter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #e0b354;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .counter-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .count-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffcc66;
+      background: #0d1119;
+      border-radius: 30px;
+      padding: 4px 20px;
+      min-width: 60px;
+      text-align: center;
+    }
+    .count-target {
+      font-size: 0.9rem;
+      color: #aab;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    button {
+      background: #242c3a;
+      border: none;
+      color: #f0e4cc;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border-radius: 30px;
+      cursor: pointer;
+      border: 1px solid #4a4230;
+      background: #1f2733;
+      flex: 1;
+      transition: 0.1s;
+    }
+    button:active {
+      background: #3b4455;
+      transform: scale(0.95);
+    }
+    .reset-btn {
+      background: #2c2528;
+      border-color: #5c4e3d;
+      color: #d8c090;
+    }
+    hr {
+      border-color: #2d3543;
+      margin: 10px 0;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6f7683;
+      margin-top: 10px;
+    }
+    .divider-text {
+      text-align: center;
+      color: #d4a64a;
+      font-weight: 600;
+      margin: 4px 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== LOADING SCREEN ========== -->
+<div id="loading-screen">
+  <div class="masjid-icon">🕌</div>
+  <div class="spinner-ring"></div>
+  <div class="loading-text">MEMUAT...</div>
+</div>
+
+<!-- ========== MAIN CONTENT ========== -->
+<div class="container" id="main-content">
+
+  <!-- HEADER -->
+  <div class="card header-card">
+    <h1>✨ Tahajud & Witir</h1>
+    <div class="sub">Panduan Lengkap: Doa • Niat • Dzikir</div>
+  </div>
+
+  <!-- ==================== DOA SEBELUM TAHAJUD ==================== -->
+  <div class="card">
+    <h2>🤲 Doa Sebelum Sholat Tahajud</h2>
+    <div class="arab">
+      رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ
+    </div>
+    <div class="latin">
+      Robbi a'udzubika min humazatis syayâthîni wa a'udzubika robbi an yahdhurûn.
+    </div>
+    <div class="arti">
+      "Ya Tuhanku, aku berlindung kepada-Mu dari bisikan-bisikan setan, dan aku berlindung kepada-Mu ya Tuhanku agar mereka tidak mendatangiku."
+    </div>
+    <div class="footer" style="text-align:left; margin-top:8px;">📖 Doa ini dibaca sebelum memulai sholat Tahajud.</div>
+  </div>
+
+  <!-- ==================== BAGIAN TAHAJUD ==================== -->
+  
+  <!-- NIAT TAHAJUD -->
+  <div class="card">
+    <h2>🕌 1. Niat Sholat Tahajud</h2>
+    <div class="arab">اُصَلِّى سُنَّةَ التَّهَجُّدِ رَكْعَتَيْنِ مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى</div>
+    <div class="latin">Ushalli sunnatat tahajjudi rak'ataini mustaqbilal qiblati adâ'an lillâhi ta'âlâ.</div>
+    <div class="arti">"Aku niat sholat sunnah Tahajud dua rakaat menghadap kiblat, tunai karena Allah Ta'ala."</div>
+    
+    <div class="note-box">
+      <strong>🕌 Tata Cara:</strong><br>
+      Sholat Tahajud dikerjakan <strong>2 rakaat</strong> seperti sholat pada umumnya:<br>
+      ① Takbiratul Ihram<br>
+      ② Membaca Al-Fatihah<br>
+      ③ Membaca surat pendek (misal: Al-Ikhlas, Al-Falaq, dll)<br>
+      ④ Ruku', I'tidal, Sujud, duduk di antara dua sujud, sujud kedua<br>
+      ⑤ Rakaat kedua sama seperti rakaat pertama<br>
+      ⑥ Tasyahud akhir & Salam
+    </div>
+    <div class="footer" style="text-align:left; margin-top:8px;">⏱️ Setelah salam, lanjutkan ke Doa Tahajud di bawah.</div>
+  </div>
+
+  <!-- DOA TAHAJUD -->
+  <div class="card">
+    <h2>🤲 2. Doa Setelah Sholat Tahajud</h2>
+    <div class="arab">
+      اَللّٰهُمَّ لَكَ الْحَمْدُ أَنْتَ نُوْرُ السَّمٰوَاتِ وَالْأَرْضِ وَمَنْ فِيْهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمٰوَاتِ وَالْأَرْضِ وَمَنْ فِيْهِنَّ، وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَقَوْلُكَ الْحَقُّ، وَلِقَاءُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالسَّاعَةُ حَقٌّ، وَالنَّبِيُّوْنَ حَقٌّ، وَمُحَمَّدٌ حَقٌّ. اَللّٰهُمَّ لَكَ أَسْلَمْتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَبِكَ آمَنْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِيْ مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لَا إِلٰهَ إِلَّا أَنْتَ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ
+    </div>
+    <div class="latin">
+      Allâhumma lakal hamdu anta nûrus samâwâti wal ardhi wa man fî hinna. Wa lakal hamdu anta qayyimus samâwâti wal ardhi wa man fî hinna. Wa lakal hamdu antal haqq. Wa wa'dukal haqq. Wa qauluka haqq. Wa liqâ'uka haqq. Wal jannatu haqq. Wan nâru haqq. Was sâ'atu haqq. Wan nabiyyûna haqq. Wa Muhammadun haqq. Allâhumma laka aslamtu. Wa 'alaika tawakkaltu. Wa bika âmantu. Wa ilaika anabtu. Wa bika khâshamtu. Wa ilaika hâkamtu. Fagfirlî mâ qaddamtu wa mâ akhkhartu, wa mâ asrartu wa mâ a'lantu. Antal muqaddimu wa antal mu'akhkhiru. Lâ ilâha illâ anta. Wa lâ haula wa lâ quwwata illâ billâh.
+    </div>
+    <div class="arti">
+      "Ya Allah, segala puji bagi-Mu, Engkau cahaya langit dan bumi serta siapa pun di dalamnya. Segala puji bagi-Mu, Engkau pemelihara langit dan bumi serta siapa pun di dalamnya. Segala puji bagi-Mu, Engkau Maha Benar. Janji-Mu benar, firman-Mu benar, perjumpaan dengan-Mu benar, surga itu benar, neraka itu benar, hari kiamat itu benar, para nabi itu benar, dan Muhammad itu benar. Ya Allah, kepada-Mu aku berserah diri, kepada-Mu aku bertawakal, kepada-Mu aku beriman, kepada-Mu aku kembali, dengan-Mu aku menghadapi musuh, dan kepada-Mu aku berhukum. Ampunilah dosaku yang telah lalu dan yang kemudian, yang aku sembunyikan dan yang aku tampakkan. Engkau Yang Maha Mendahulukan dan Yang Maha Mengakhirkan. Tiada Tuhan selain Engkau. Tiada daya dan upaya kecuali dengan pertolongan Allah."
+    </div>
+  </div>
+
+  <!-- PEMISAH -->
+  <div class="divider-text">⬇️ Lanjutkan ke Sholat Witir ⬇️</div>
+
+  <!-- ==================== BAGIAN WITIR ==================== -->
+
+  <!-- NIAT WITIR -->
+  <div class="card">
+    <h2>🌙 3. Niat Sholat Witir</h2>
+    <div class="arab">اُصَلِّى سُنَّةَ الْوِتْرِ رَكْعَةً مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى</div>
+    <div class="latin">Ushalli sunnatal witri rak'atan mustaqbilal qiblati adâ'an lillâhi ta'âlâ.</div>
+    <div class="arti">"Aku niat sholat sunnah Witir satu rakaat menghadap kiblat, tunai karena Allah Ta'ala."</div>
+    
+    <div class="note-box">
+      <strong>🌙 Tata Cara Witir 1 Rakaat:</strong><br>
+      ① Takbiratul Ihram<br>
+      ② Membaca <strong>Al-Fatihah</strong><br>
+      ③ Membaca <strong>2 surat pendek</strong> (misal: Al-Ikhlas + Al-Falaq, atau Al-A'la + Al-Kafirun)<br>
+      ④ Ruku', I'tidal, Sujud, duduk di antara dua sujud, sujud kedua<br>
+      ⑤ Tasyahud akhir & Salam
+    </div>
+    <div class="footer" style="text-align:left; margin-top:8px;">⏱️ Setelah salam, lanjutkan dzikir di bawah ini.</div>
+  </div>
+
+  <!-- DZIKIR 1: ISTIGHFAR 100x -->
+  <div class="card">
+    <h2>📿 4. Istighfar (100x)</h2>
+    <div class="arab">اَسْتَغْفِرُ اللهَ الْعَظِيْمَ وَاَتُوْبُ اِلَيْهِ</div>
+    <div class="latin">Astagfirullahaladzim wa atubu ilaih</div>
+    <div class="arti">"Aku memohon ampun kepada Allah Yang Maha Agung dan aku bertaubat kepada-Nya."</div>
+    
+    <div class="counter-box">
+      <div class="counter-header">
+        <span>🔢 Hitungan</span>
+        <span>Target: 100x</span>
+      </div>
+      <div class="counter-display">
+        <span class="count-number" id="count1">0</span>
+        <span class="count-target">/ 100</span>
+      </div>
+      <div class="btn-row">
+        <button id="btn1plus">➕ Tambah</button>
+        <button id="btn1reset" class="reset-btn">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DZIKIR 2: SHOLAWAT 100x -->
+  <div class="card">
+    <h2>📿 5. Sholawat (100x)</h2>
+    <div class="arab">اللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِ سَيِّدِنَا مُحَمَّدٍ</div>
+    <div class="latin">Allah huma soli ala sayyidina muhammad wa ala ali sayyidina Muhammad</div>
+    <div class="arti">"Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad dan keluarganya."</div>
+    
+    <div class="counter-box">
+      <div class="counter-header">
+        <span>🔢 Hitungan</span>
+        <span>Target: 100x</span>
+      </div>
+      <div class="counter-display">
+        <span class="count-number" id="count2">0</span>
+        <span class="count-target">/ 100</span>
+      </div>
+      <div class="btn-row">
+        <button id="btn2plus">➕ Tambah</button>
+        <button id="btn2reset" class="reset-btn">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DZIKIR 3: ASMAUL HUSNA 140x -->
+  <div class="card">
+    <h2>📿 6. Ya Latif, Ya Muiz, Ya Hamid, Ya Jalil (140x)</h2>
+    <div class="arab">يَا لَطِيْفُ، يَا مُعِزُّ، يَا حَمِيْدُ، يَا جَلِيْلُ</div>
+    <div class="latin">Ya latif, ya muiz, ya hamid, ya jalil</div>
+    <div class="arti">"Wahai Dzat Yang Maha Lembut, Maha Memuliakan, Maha Terpuji, Maha Mulia."</div>
+    
+    <div class="counter-box">
+      <div class="counter-header">
+        <span>🔢 Hitungan</span>
+        <span>Target: 140x</span>
+      </div>
+      <div class="counter-display">
+        <span class="count-number" id="count3">0</span>
+        <span class="count-target">/ 140</span>
+      </div>
+      <div class="btn-row">
+        <button id="btn3plus">➕ Tambah</button>
+        <button id="btn3reset" class="reset-btn">↺ Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOA WITIR -->
+  <div class="card">
+    <h2>🤲 7. Doa Witir</h2>
+    <div class="arab">
+      اَللهم رَبَّنَا لَكَ الْحَمْدُ أَنْتَ قَيِّمُ السَّمَوَاتِ وَاْلأَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ أَنْتَ مَلِكُ السَّمَوَاتِ واْلأَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ أَنْتَ نُوْرُ السَّمَوَاتِ وَاْلأَرْضِ وَمَنْ فِيْهِنَّ. وَلَكَ الْحَمْدُ أَنْتَ الْحَقُّ، وَوَعْدُكَ الْحَقُّ، وَلِقَاءُكَ حَقٌّ، وَقَوْلُكَ حَقٌّ، وَالْجَنَّةُ حَقٌّ، وَالنَّارُ حَقٌّ، وَالنَّبِيُّوْنَ حَقٌّ، وَمُحَمَّدٌ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ حَقٌّ، وَالسَّاعَةُ حَقٌّ. اَللهم لَكَ أَسْلَمْتُ، وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ، وَإِلَيْكَ حَاكَمْتُ، فَاغْفِرْ لِيْ مَا قَدَّمْتُ وَمَا أَخَّرْتُ وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي. أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ لآ اِلَهَ إِلَّا أَنْتَ. وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ
+    </div>
+    <div class="latin">
+      Allâhumma rabbanâ lakal hamdu. Anta qayyimus samâwâti wal ardhi wa man fî hinna. Wa lakal hamdu anta mâlikus samâwâti wal ardhi wa man fî hinna. Wa lakal hamdu anta nûrus samâwâti wal ardhi wa man fî hinna. Wa lakal hamdu antal haqq. Wa wa'dukal haqq. Wa liqâ'uka haqq. Wa qauluka haqq. Wal jannatu haqq. Wan nâru haqq. Wan nabiyyûna haqq. Wa Muhammadun shallallâhu alaihi wasallama haqq. Was sâ'atu haqq. Allâhumma laka aslamtu. Wa bika âmantu. Wa 'alaika tawakkaltu. Wa ilaika anabtu. Wa bika khâshamtu. Wa ilaika hâkamtu. Fagfirlî mâ qaddamtu, wa mâ akhkhartu, wa mâ asrartu, wa mâ a'lantu, wa mâ anta a'lamu bihi minnî. Antal muqaddimu wa antal mu'akhkhiru. Lâ ilâha illâ anta. Wa lâ haula, wa lâ quwwata illâ billâh.
+    </div>
+    <div class="arti">
+      "Ya Allah, Tuhan kami, segala puji bagi-Mu. Engkau pemelihara langit, bumi, dan semua makhluk di dalamnya. Segala puji bagi-Mu, pemilik langit, bumi, dan semua makhluk di dalamnya. Segala puji bagi-Mu, cahaya langit, bumi, dan semua makhluk di dalamnya. Segala puji bagi-Mu, Engkau Maha Benar. Janji-Mu benar, perjumpaan dengan-Mu benar, firman-Mu benar, surga itu benar, neraka itu benar, para nabi itu benar, Muhammad SAW itu benar, hari kiamat itu benar. Ya Allah, hanya kepada-Mu aku berserah diri, kepada-Mu aku beriman, kepada-Mu aku bertawakal, kepada-Mu aku kembali, dengan-Mu aku menghadapi musuh, dan kepada-Mu aku berhukum. Ampunilah dosaku yang telah lalu dan yang kemudian, yang aku sembunyikan dan yang aku tampakkan, serta dosa yang Engkau lebih mengetahui daripadaku. Engkau Yang Maha Mendahulukan dan Yang Maha Mengakhirkan, tiada Tuhan selain Engkau. Tiada daya dan upaya kecuali dengan pertolongan Allah."
+    </div>
+  </div>
+
+  <!-- DOA PENUTUP MALAM -->
+  <div class="card">
+    <h2>🌙 8. Doa Penutup Malam</h2>
+    <div class="arab">
+      سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+    </div>
+    <div class="latin">
+      Subhâna rabbika rabbil 'izzati 'ammâ yashifûn, wa salâmun 'alal mursalîn, wal hamdu lillâhi rabbil 'âlamîn.
+    </div>
+    <div class="arti">
+      "Maha Suci Tuhanmu, Tuhan Yang Maha Perkasa dari segala sifat yang mereka katakan. Dan kesejahteraan dilimpahkan kepada para rasul. Dan segala puji bagi Allah, Tuhan semesta alam."
+    </div>
+    <div class="footer">✅ Ibadah malam selesai. Sunnah untuk langsung tidur setelah Witir.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer" style="margin-top:6px;">BY JHON338</div>
+
+</div>
+
+<!-- ========== LOADING SCRIPT ========== -->
+<script>
+(function() {
+  // Loading screen
+  const loadingScreen = document.getElementById('loading-screen');
+  const mainContent = document.getElementById('main-content');
+
+  // Sembunyikan konten utama saat loading
+  if (mainContent) {
+    mainContent.style.opacity = '0';
+    mainContent.style.transition = 'opacity 0.5s ease';
+  }
+
+  // Setelah halaman selesai loading, sembunyikan loading screen
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      if (loadingScreen) {
+        loadingScreen.classList.add('hidden');
+      }
+      if (mainContent) {
+        mainContent.style.opacity = '1';
+      }
+    }, 1500); // Loading muncul selama 1.5 detik
+  });
+
+  // ========== COUNTERS ==========
+  const counters = [
+    { disp: 'count1', plus: 'btn1plus', reset: 'btn1reset', max: 100, key: 'istighfar100' },
+    { disp: 'count2', plus: 'btn2plus', reset: 'btn2reset', max: 100, key: 'sholawat100' },
+    { disp: 'count3', plus: 'btn3plus', reset: 'btn3reset', max: 140, key: 'asma140' }
+  ];
+
+  counters.forEach(cfg => {
+    const display = document.getElementById(cfg.disp);
+    const plusBtn = document.getElementById(cfg.plus);
+    const resetBtn = document.getElementById(cfg.reset);
+    if (!display || !plusBtn || !resetBtn) return;
+
+    let count = 0;
+    try {
+      const saved = localStorage.getItem(cfg.key);
+      if (saved) {
+        const p = parseInt(saved, 10);
+        if (!isNaN(p) && p >= 0 && p <= cfg.max) count = p;
+      }
+    } catch(e) {}
+
+    function updateUI() {
+      display.textContent = count;
+      try { localStorage.setItem(cfg.key, count); } catch(e) {}
+    }
+    updateUI();
+
+    plusBtn.addEventListener('click', function() {
+      if (count < cfg.max) {
+        count++;
+        updateUI();
+      } else {
+        alert('✅ Target ' + cfg.max + 'x tercapai!');
+      }
+    });
+
+    resetBtn.addEventListener('click', function() {
+      if (count === 0) return;
+      if (confirm('Reset hitungan ke 0?')) {
+        count = 0;
+        updateUI();
+      }
+    });
+
+    display.addEventListener('click', function() {
+      if (count < cfg.max) {
+        count++;
+        updateUI();
+      }
+    });
+    display.style.cursor = 'pointer';
+  });
+})();
+</script>
+</body>
+</html>
